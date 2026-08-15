@@ -274,7 +274,7 @@ func (s *Store) IsOverQuota(user string) bool {
 	if !ok {
 		return false
 	}
-	return s.userUsage[user] >= quota
+	return s.userUsage[user] > quota
 }
 
 func (s *Store) GetTaskBySpecName(name string) *model.Task {
